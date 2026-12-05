@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Review extends Model
+{
+    protected $fillable = ['customer_id', 'salon_id', 'rating', 'comment'];
+
+    protected $casts = [
+        'rating' => 'integer',
+    ];
+
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'customer_id');
+    }
+
+    public function salon(): BelongsTo
+    {
+        return $this->belongsTo(Salon::class);
+    }
+}
