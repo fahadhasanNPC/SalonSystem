@@ -70,3 +70,6 @@ All use the password `password`.
 - Bulk creation of time slots for owners
 - Automated tests
  
+
+ ## Status
+ The project is still under development, more featurs is to come.
