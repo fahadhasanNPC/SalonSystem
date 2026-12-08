@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit profile — ' . config('app.name'))
+@section('title', 'Edit profile | ' . config('app.name'))
 
 @section('content')
     <div class="container container--narrow">

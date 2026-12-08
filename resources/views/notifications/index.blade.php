@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Notifications — ' . config('app.name'))
+@section('title', 'Notifications | ' . config('app.name'))
 
 @section('content')
     <div class="container container--narrow">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Appointment — ' . config('app.name'))
+@section('title', 'Appointment | ' . config('app.name'))
 
 @section('content')
     @php($isOwner = auth()->id() === $appointment->salon->owner_id)
@@ -24,7 +24,7 @@
                         @forelse ($messages as $message)
                             <div class="msg {{ $message->sender_id === auth()->id() ? 'msg--mine' : '' }}">
                                 {{ $message->content }}
-                                <small>{{ $message->sender->name }} · {{ $message->created_at->format('M j, g:i A') }}</small>
+                                <small>{{ $message->sender->name }}, {{ $message->created_at->format('M j, g:i A') }}</small>
                             </div>
                         @empty
                             <p class="muted small mb-0">No messages yet. Ask a question about this appointment below.</p>

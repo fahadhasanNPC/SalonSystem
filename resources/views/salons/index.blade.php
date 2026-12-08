@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Find salons — ' . config('app.name'))
+@section('title', 'Find salons | ' . config('app.name'))
 
 @section('content')
     <div class="container">

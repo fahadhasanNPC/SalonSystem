@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Availability — ' . config('app.name'))
+@section('title', 'Availability | ' . config('app.name'))
 
 @section('content')
     @include('owner._nav')
@@ -23,7 +23,7 @@
                             @foreach ($slots as $slot)
                                 @if ($slot->is_available)
                                     <span class="slot-tag">
-                                        {{ $slot->start_label }} – {{ $slot->end_label }}
+                                        {{ $slot->start_label }} to {{ $slot->end_label }}
                                         <form method="POST" action="{{ route('owner.timeslots.destroy', $slot) }}">
                                             @csrf
                                             @method('DELETE')
@@ -32,7 +32,7 @@
                                     </span>
                                 @else
                                     <span class="slot-tag is-booked" title="Booked">
-                                        {{ $slot->start_label }} – {{ $slot->end_label }} · booked
+                                        {{ $slot->start_label }} to {{ $slot->end_label }}, booked
                                     </span>
                                 @endif
                             @endforeach

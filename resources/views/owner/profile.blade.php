@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Salon profile — ' . config('app.name'))
+@section('title', 'Salon profile | ' . config('app.name'))
 
 @section('content')
     @include('owner._nav')

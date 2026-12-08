@@ -1,16 +1,132 @@
 (function () {
     'use strict';
 
-    // Mobile nav toggle
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+    // ---------------------------------------------------------------
+    // Mobile menu: morphing hamburger + full-screen overlay
+    // ---------------------------------------------------------------
     var nav = document.querySelector('[data-nav]');
     var toggle = document.querySelector('[data-nav-toggle]');
+
+    function setNav(open) {
+        if (!nav || !toggle) return;
+        nav.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('nav-open', open);
+    }
+
     if (nav && toggle) {
         toggle.addEventListener('click', function () {
-            nav.classList.toggle('is-open');
+            setNav(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') setNav(false);
+        });
+        nav.addEventListener('click', function (e) {
+            if (e.target.closest('a')) setNav(false);
         });
     }
 
-    // Booking page: date chips, live summary
+    // ---------------------------------------------------------------
+    // Scroll reveal: fade up as elements enter the viewport.
+    // Elements inside a [data-reveal-group] stagger in order.
+    // ---------------------------------------------------------------
+    var revealEls = document.querySelectorAll('[data-reveal]');
+
+    document.querySelectorAll('[data-reveal-group]').forEach(function (group) {
+        group.querySelectorAll('[data-reveal]').forEach(function (el, i) {
+            el.style.setProperty('--i', i);
+        });
+    });
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-in');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+    } else {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    // ---------------------------------------------------------------
+    // Count-up numbers (real totals from the database)
+    // ---------------------------------------------------------------
+    var counters = document.querySelectorAll('[data-count]');
+
+    function runCounter(el) {
+        var target = parseFloat(el.dataset.count) || 0;
+        var suffix = el.dataset.suffix || '';
+        if (reduceMotion || target === 0) {
+            el.textContent = target + suffix;
+            return;
+        }
+        var duration = 1400;
+        var start = null;
+        function step(ts) {
+            if (start === null) start = ts;
+            var p = Math.min((ts - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 4);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+
+    if ('IntersectionObserver' in window) {
+        var countObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    runCounter(entry.target);
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        counters.forEach(function (el) { countObserver.observe(el); });
+    } else {
+        counters.forEach(runCounter);
+    }
+
+    // ---------------------------------------------------------------
+    // Cursor spotlight on cards (sets CSS variables, no re-render)
+    // ---------------------------------------------------------------
+    if (!coarsePointer) {
+        document.querySelectorAll('.spot').forEach(function (el) {
+            el.addEventListener('pointermove', function (e) {
+                var r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // Magnetic primary buttons (desktop, motion allowed)
+    // ---------------------------------------------------------------
+    if (!coarsePointer && !reduceMotion) {
+        document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+            el.addEventListener('pointermove', function (e) {
+                var r = el.getBoundingClientRect();
+                var x = (e.clientX - (r.left + r.width / 2)) * 0.18;
+                var y = (e.clientY - (r.top + r.height / 2)) * 0.25;
+                el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+            });
+            el.addEventListener('pointerleave', function () {
+                el.style.transform = '';
+            });
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // Booking page: date chips and live summary
+    // ---------------------------------------------------------------
     var form = document.querySelector('[data-booking]');
     if (!form) return;
 
@@ -33,6 +149,8 @@
         total: form.querySelector('[data-sum-total]')
     };
 
+    var EMPTY = 'Not chosen yet';
+
     function money(n) {
         return currency + n.toFixed(2);
     }
@@ -51,8 +169,8 @@
         var slot = form.querySelector('[name=time_slot_id]:checked');
         var payDeposit = deposit && deposit.checked;
 
-        out.service.textContent = service ? service.dataset.name : '—';
-        out.when.textContent = slot ? slot.dataset.label : '—';
+        out.service.textContent = service ? service.dataset.name : EMPTY;
+        out.when.textContent = slot ? slot.dataset.label : EMPTY;
 
         if (service) {
             var price = parseFloat(service.dataset.price);
@@ -62,7 +180,8 @@
             out.deposit.textContent = money(price * depositRate);
             out.total.textContent = money(payDeposit ? price * (1 - discountRate) : price);
         } else {
-            out.price.textContent = out.total.textContent = '—';
+            out.price.textContent = EMPTY;
+            out.total.textContent = EMPTY;
         }
 
         if (submit) submit.disabled = !(service && slot);
@@ -70,7 +189,6 @@
 
     form.addEventListener('change', update);
 
-    // Start on the chip that was pre-selected (e.g. after a validation error)
     var checkedSlot = form.querySelector('[name=time_slot_id]:checked');
     if (checkedSlot) {
         var group = checkedSlot.closest('[data-slot-group]');

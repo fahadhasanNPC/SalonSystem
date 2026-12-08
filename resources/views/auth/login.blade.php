@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Log in — ' . config('app.name'))
+@section('title', 'Log in | ' . config('app.name'))
 
 @section('content')
     <div class="auth">

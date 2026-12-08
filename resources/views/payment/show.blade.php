@@ -1,12 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Pay deposit — ' . config('app.name'))
+@section('title', 'Pay deposit | ' . config('app.name'))
 
 @section('content')
     <div class="container container--narrow">
         <div class="page-head">
             <div>
-                <p class="eyebrow">Secure your booking</p>
                 <h1>Pay your deposit</h1>
             </div>
         </div>
@@ -21,7 +20,7 @@
                 <div class="gateway__merchant">
                     <div>
                         <strong>{{ $appointment->salon->name }}</strong>
-                        <p class="meta">{{ $appointment->service->name }} · {{ $appointment->date->format('D, M j') }} · {{ $appointment->time_label }}</p>
+                        <p class="meta-row"><span>{{ $appointment->service->name }}</span><span>{{ $appointment->date->format('D, M j') }}</span><span>{{ $appointment->time_label }}</span></p>
                     </div>
                     <div class="right">
                         <span class="muted small">Amount due</span>

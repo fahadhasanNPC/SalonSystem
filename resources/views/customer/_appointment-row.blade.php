@@ -6,10 +6,10 @@
 
     <div>
         <p class="appt__title">{{ $appointment->service->name }}</p>
-        <p class="meta">
+        <p class="meta-row">
             <a href="{{ route('salons.show', $appointment->salon_id) }}">{{ $appointment->salon->name }}</a>
-            · {{ $appointment->time_label }}
-            · <x-money :amount="$appointment->final_price" />
+            <span>{{ $appointment->time_label }}</span>
+            <span><x-money :amount="$appointment->final_price" /></span>
         </p>
         <div class="mt-1">
             <x-status-badge :status="$appointment->status" />

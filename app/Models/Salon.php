@@ -72,7 +72,7 @@ class Salon extends Model
         }
 
         return Carbon::parse($this->opening_time)->format('g:i A')
-            . ' – '
+            . ' to '
             . Carbon::parse($this->closing_time)->format('g:i A');
     }
 }

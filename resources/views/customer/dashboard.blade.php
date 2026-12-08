@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'My bookings — ' . config('app.name'))
+@section('title', 'My bookings | ' . config('app.name'))
 
 @section('content')
     <div class="container">
