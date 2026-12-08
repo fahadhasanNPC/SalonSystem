@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard — ' . config('app.name'))
+@section('title', 'Dashboard | ' . config('app.name'))
 
 @section('content')
     @include('owner._nav')

@@ -1,12 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Book at ' . $salon->name . ' — ' . config('app.name'))
+@section('title', 'Book at ' . $salon->name . ' | ' . config('app.name'))
 
 @section('content')
     <div class="container">
         <div class="page-head">
             <div>
-                <p class="eyebrow">Book an appointment</p>
                 <h1>{{ $salon->name }}</h1>
                 <p>{{ $salon->location }}</p>
             </div>
@@ -22,7 +21,7 @@
 
             <div>
                 {{-- 1. Service --}}
-                <div class="step-title"><span>01</span><h2>Choose a service</h2></div>
+                <div class="step-title"><i class="ph-light ph-scissors" aria-hidden="true"></i><h2>Choose a service</h2></div>
                 @foreach ($services as $service)
                     <label class="option">
                         <input type="radio" name="service_id" value="{{ $service->id }}"
@@ -39,7 +38,7 @@
                 @endforeach
 
                 {{-- 2. Date & time --}}
-                <div class="step-title"><span>02</span><h2>Pick a date and time</h2></div>
+                <div class="step-title"><i class="ph-light ph-calendar-blank" aria-hidden="true"></i><h2>Pick a date and time</h2></div>
                 @if ($slotsByDate->isEmpty())
                     <div class="card empty">
                         <h3>No times available right now</h3>
@@ -62,7 +61,7 @@
                             @foreach ($slots as $slot)
                                 <label class="slot">
                                     <input type="radio" name="time_slot_id" value="{{ $slot->id }}"
-                                           data-label="{{ $day->format('D, M j') }} · {{ $slot->start_label }}"
+                                           data-label="{{ $day->format('D, M j') }} at {{ $slot->start_label }}"
                                            @checked((int) old('time_slot_id') === $slot->id)>
                                     <span>{{ $slot->start_label }}</span>
                                 </label>
@@ -72,7 +71,7 @@
                 @endif
 
                 {{-- 3. Deposit --}}
-                <div class="step-title"><span>03</span><h2>Deposit (optional)</h2></div>
+                <div class="step-title"><i class="ph-light ph-wallet" aria-hidden="true"></i><h2>Deposit (optional)</h2></div>
                 <label class="check card">
                     <input type="checkbox" name="pay_deposit" value="1" @checked(old('pay_deposit'))>
                     <span>
@@ -86,12 +85,12 @@
                 <div class="card summary">
                     <h3>Summary</h3>
                     <dl>
-                        <div><dt>Service</dt><dd data-sum-service>—</dd></div>
-                        <div><dt>When</dt><dd data-sum-when>—</dd></div>
-                        <div><dt>Price</dt><dd data-sum-price>—</dd></div>
+                        <div><dt>Service</dt><dd data-sum-service>Not chosen yet</dd></div>
+                        <div><dt>When</dt><dd data-sum-when>Not chosen yet</dd></div>
+                        <div><dt>Price</dt><dd data-sum-price>Not chosen yet</dd></div>
                         <div data-sum-discount-row hidden><dt>Deposit discount</dt><dd>{{ rtrim(rtrim(number_format(config('salon.discount_rate') * 100, 1), '0'), '.') }}% off</dd></div>
-                        <div data-sum-deposit-row hidden><dt>Deposit due now</dt><dd data-sum-deposit>—</dd></div>
-                        <div class="total"><dt>Total</dt><dd data-sum-total>—</dd></div>
+                        <div data-sum-deposit-row hidden><dt>Deposit due now</dt><dd data-sum-deposit>Not chosen yet</dd></div>
+                        <div class="total"><dt>Total</dt><dd data-sum-total>Not chosen yet</dd></div>
                     </dl>
                     <button type="submit" class="btn btn--primary btn--block mt-2" data-submit disabled>Request booking</button>
                     <p class="hint">The salon confirms your request. You can cancel from your dashboard.</p>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $salon->name . ' — ' . config('app.name'))
+@section('title', $salon->name . ' | ' . config('app.name'))
 
 @section('content')
     <div class="container">
@@ -47,7 +47,7 @@
                         <div class="service-row">
                             <div>
                                 <h3>{{ $service->name }}</h3>
-                                <p>{{ $service->duration }} min @if ($service->description)· {{ $service->description }} @endif</p>
+                                <p>{{ $service->duration }} min @if ($service->description)<span class="muted">, {{ $service->description }}</span> @endif</p>
                             </div>
                             <div class="row">
                                 <strong><x-money :amount="$service->price" /></strong>
@@ -112,7 +112,7 @@
                                 <div class="avatar avatar--sm">{{ $review->customer->initial }}</div>
                                 <div>
                                     <strong>{{ $review->customer->name }}</strong>
-                                    <div><x-stars :rating="$review->rating" /> <span class="muted small">· {{ $review->created_at->format('M j, Y') }}</span></div>
+                                    <div><x-stars :rating="$review->rating" /> <span class="muted small">{{ $review->created_at->format('M j, Y') }}</span></div>
                                 </div>
                             </div>
                             @if ($review->comment)<p>{{ $review->comment }}</p>@endif

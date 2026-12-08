@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Services — ' . config('app.name'))
+@section('title', 'Services | ' . config('app.name'))
 
 @section('content')
     @include('owner._nav')
@@ -19,7 +19,7 @@
                     <div class="service-row" style="align-items:flex-start">
                         <div style="flex:1">
                             <h3>{{ $service->name }}</h3>
-                            <p>{{ $service->duration }} min · <x-money :amount="$service->price" />@if ($service->description) · {{ $service->description }}@endif</p>
+                            <p class="meta-row"><span>{{ $service->duration }} min</span><span><x-money :amount="$service->price" /></span>@if ($service->description)<span>{{ $service->description }}</span>@endif</p>
 
                             <details class="edit">
                                 <summary>Edit</summary>

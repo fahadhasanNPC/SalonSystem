@@ -1,8 +1,8 @@
 <header class="site-header">
-    <div class="container site-header__inner">
+    <div class="site-header__inner">
         <a href="{{ route('home') }}" class="brand">{{ config('app.name') }}<span class="brand__dot">.</span></a>
 
-        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Toggle menu">Menu</button>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Toggle menu" aria-expanded="false"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></button>
 
         <nav class="nav" data-nav aria-label="Main">
             <a href="{{ route('salons.index') }}" @class(['is-active' => request()->routeIs('salons.*')])>Find salons</a>
