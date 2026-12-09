@@ -61,7 +61,7 @@
 
             <div class="field">
                 <label for="salon_images">Add photos</label>
-                <input type="file" id="salon_images" name="salon_images[]" accept="image/*" multiple>
+                <input type="file" id="salon_images" name="salon_images[]" accept="image/*" multiple data-compress>
                 <p class="hint">JPG, PNG or WebP, up to 4 MB each. The first photo is your cover image.</p>
             </div>
 

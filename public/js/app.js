@@ -125,6 +125,53 @@
     }
 
     // ---------------------------------------------------------------
+    // Photo uploads: shrink big photos in the browser before sending.
+    // Phone photos are often 4 MB+, which servers like XAMPP (2 MB default)
+    // reject as "failed to upload". Resized to 1800px JPEG, ~300 KB.
+    // ---------------------------------------------------------------
+    function shrink(file) {
+        return new Promise(function (resolve) {
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 900 * 1024) return resolve(file);
+            var img = new Image();
+            var url = URL.createObjectURL(file);
+            img.onload = function () {
+                var max = 1800;
+                var scale = Math.min(1, max / Math.max(img.width, img.height));
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                canvas.toBlob(function (blob) {
+                    if (!blob || blob.size >= file.size) return resolve(file);
+                    resolve(new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }));
+                }, 'image/jpeg', 0.82);
+            };
+            img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+            img.src = url;
+        });
+    }
+
+    document.querySelectorAll('input[type=file][data-compress]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            if (!window.DataTransfer || !input.files.length) return;
+            var original = Array.prototype.slice.call(input.files);
+            var hint = input.parentNode.querySelector('.hint');
+            var old = hint ? hint.textContent : '';
+            if (hint) hint.textContent = 'Preparing photos...';
+            Promise.all(original.map(shrink)).then(function (files) {
+                var dt = new DataTransfer();
+                files.forEach(function (f) { dt.items.add(f); });
+                input.files = dt.files;
+                if (hint) hint.textContent = old;
+            });
+        });
+    });
+
+    // ---------------------------------------------------------------
     // Booking page: date chips and live summary
     // ---------------------------------------------------------------
     var form = document.querySelector('[data-booking]');

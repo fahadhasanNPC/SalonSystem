@@ -58,8 +58,13 @@
                         <input type="text" id="e-role" name="role" value="{{ old('role') }}" placeholder="e.g. Senior stylist">
                     </div>
                     <div class="field">
+                        <label for="e-salary">Monthly salary ({{ config('salon.currency') }})</label>
+                        <input type="number" id="e-salary" name="monthly_salary" value="{{ old('monthly_salary') }}" min="0" step="0.01">
+                        <p class="hint">Optional. Used for payroll, never shown publicly.</p>
+                    </div>
+                    <div class="field">
                         <label for="e-image">Photo</label>
-                        <input type="file" id="e-image" name="image" accept="image/*">
+                        <input type="file" id="e-image" name="image" accept="image/*" data-compress>
                     </div>
                     <button type="submit" class="btn btn--primary btn--block">Add member</button>
                 </form>

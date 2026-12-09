@@ -593,3 +593,33 @@ details.edit[open] { background: var(--bg); border: 1px solid var(--line); borde
     *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
     .js [data-reveal] { opacity: 1; transform: none; filter: none; }
 }
+
+/* ---------- Careers, hiring, payroll ---------- */
+.badge--open, .badge--shortlisted, .badge--hired { background: var(--ok-soft); color: var(--ok); }
+.badge--new, .badge--interview, .badge--draft { background: var(--warn-soft); color: var(--warn); }
+.badge--closed, .badge--rejected { background: var(--bg-2); color: var(--muted); }
+.stats--3 { grid-template-columns: repeat(3, 1fr); }
+.stat__value--sm { font-size: 1.15rem; line-height: 1.4; letter-spacing: -.01em; }
+.prose { white-space: pre-line; color: var(--ink); max-width: 68ch; margin: 0; }
+.jobs { display: grid; gap: .9rem; }
+.job { display: block; text-decoration: none; transition: transform .6s var(--ease); }
+.job:hover { transform: translateY(-3px); }
+.job__core { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 1.1rem; padding: 1.2rem 1.4rem; }
+.job__core--compact { grid-template-columns: 1fr auto auto; }
+.job__main h3 { margin: 0 0 .15rem; }
+.job__side { text-align: right; display: grid; gap: .1rem; }
+.job__arrow { font-size: 1.3rem; color: var(--muted); transition: transform .5s var(--ease), color .3s var(--ease); }
+.job:hover .job__arrow { transform: translate(3px, -3px); color: var(--accent-text); }
+.mb-applicant { margin-bottom: 1rem; }
+.pay-row { display: grid; grid-template-columns: 1fr 110px 140px auto auto; gap: .6rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.pay-row:last-of-type { border-bottom: 0; }
+.pay-row input[type=number], .pay-row input[type=date] { padding: .5rem .6rem; font-size: .88rem; }
+td details.edit[open] { text-align: left; min-width: 260px; }
+@media (max-width: 960px) {
+    .stats--3 { grid-template-columns: 1fr; }
+    .job__core { grid-template-columns: auto 1fr; }
+    .job__side { grid-column: 1 / -1; text-align: left; }
+    .job__arrow { display: none; }
+    .job__core--compact { grid-template-columns: 1fr; }
+    .pay-row { grid-template-columns: 1fr 1fr; }
+}

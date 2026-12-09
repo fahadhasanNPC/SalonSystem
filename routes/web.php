@@ -3,13 +3,17 @@
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\CareerController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\ProfileController as CustomerProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
+use App\Http\Controllers\Owner\ApplicantController as OwnerApplicantController;
 use App\Http\Controllers\Owner\EmployeeController as OwnerEmployeeController;
+use App\Http\Controllers\Owner\JobController as OwnerJobController;
+use App\Http\Controllers\Owner\PayrollController as OwnerPayrollController;
 use App\Http\Controllers\Owner\SalonController as OwnerSalonController;
 use App\Http\Controllers\Owner\ServiceController as OwnerServiceController;
 use App\Http\Controllers\Owner\TimeSlotController as OwnerTimeSlotController;
@@ -27,6 +31,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/salons', [SalonController::class, 'index'])->name('salons.index');
 Route::get('/salons/{salon}', [SalonController::class, 'show'])->name('salons.show');
+Route::get('/careers', [CareerController::class, 'index'])->name('careers.index');
+Route::get('/careers/{job}', [CareerController::class, 'show'])->name('careers.show');
+Route::post('/careers/{job}/apply', [CareerController::class, 'apply'])->middleware('throttle:6,1')->name('careers.apply');
 
 /*
 |--------------------------------------------------------------------------
@@ -104,6 +111,26 @@ Route::middleware(['auth', EnsureRole::class . ':salon_owner'])
         Route::get('/availability', [OwnerTimeSlotController::class, 'index'])->name('timeslots.index');
         Route::post('/availability', [OwnerTimeSlotController::class, 'store'])->name('timeslots.store');
         Route::delete('/availability/{timeSlot}', [OwnerTimeSlotController::class, 'destroy'])->name('timeslots.destroy');
+
+        Route::get('/careers', [OwnerJobController::class, 'index'])->name('jobs.index');
+        Route::get('/careers/new', [OwnerJobController::class, 'create'])->name('jobs.create');
+        Route::post('/careers', [OwnerJobController::class, 'store'])->name('jobs.store');
+        Route::get('/careers/{job}/edit', [OwnerJobController::class, 'edit'])->name('jobs.edit');
+        Route::put('/careers/{job}', [OwnerJobController::class, 'update'])->name('jobs.update');
+        Route::post('/careers/{job}/toggle', [OwnerJobController::class, 'toggle'])->name('jobs.toggle');
+        Route::delete('/careers/{job}', [OwnerJobController::class, 'destroy'])->name('jobs.destroy');
+        Route::get('/careers/{job}/applicants', [OwnerApplicantController::class, 'index'])->name('jobs.applicants');
+        Route::put('/applicants/{application}', [OwnerApplicantController::class, 'update'])->name('applicants.update');
+        Route::post('/applicants/{application}/hire', [OwnerApplicantController::class, 'hire'])->name('applicants.hire');
+        Route::get('/applicants/{application}/cv', [OwnerApplicantController::class, 'cv'])->name('applicants.cv');
+
+        Route::get('/payroll', [OwnerPayrollController::class, 'index'])->name('payroll.index');
+        Route::post('/payroll/generate', [OwnerPayrollController::class, 'generate'])->name('payroll.generate');
+        Route::post('/payroll/pay-all', [OwnerPayrollController::class, 'payAll'])->name('payroll.pay-all');
+        Route::put('/payroll/{payment}', [OwnerPayrollController::class, 'update'])->name('payroll.update');
+        Route::post('/payroll/{payment}/pay', [OwnerPayrollController::class, 'pay'])->name('payroll.pay');
+        Route::delete('/payroll/{payment}', [OwnerPayrollController::class, 'destroy'])->name('payroll.destroy');
+        Route::put('/payroll/employees/{employee}', [OwnerPayrollController::class, 'salary'])->name('payroll.salary');
 
         Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm'])->name('appointments.confirm');
         Route::post('/appointments/{appointment}/complete', [AppointmentController::class, 'complete'])->name('appointments.complete');

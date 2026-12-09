@@ -33,6 +33,11 @@ class SalonController extends Controller
             'weekly_closing' => ['nullable', Rule::in(Salon::WEEKDAYS)],
             'salon_images' => ['nullable', 'array', 'max:10'],
             'salon_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ], [
+            // "failed to upload" means PHP itself refused the file (php.ini size limit), before Laravel saw it.
+            'salon_images.*.uploaded' => 'A photo was too large for this server (limit ' . ini_get('upload_max_filesize') . ' per file). Try a smaller photo.',
+            'salon_images.*.max' => 'Each photo must be 4 MB or smaller.',
+            'salon_images.*.image' => 'Only JPG, PNG or WebP photos are allowed.',
         ]);
 
         $salon->update(collect($data)->except('salon_images')->all());

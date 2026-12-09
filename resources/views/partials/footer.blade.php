@@ -9,6 +9,7 @@
                 <h4>Explore</h4>
                 <ul>
                     <li><a href="{{ route('salons.index') }}">Find salons</a></li>
+                    <li><a href="{{ route('careers.index') }}">Careers</a></li>
                     <li><a href="{{ route('home') }}#how">How it works</a></li>
                     <li><a href="{{ route('home') }}#faq">Questions</a></li>
                 </ul>

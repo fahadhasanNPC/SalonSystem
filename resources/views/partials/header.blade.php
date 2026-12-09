@@ -6,6 +6,7 @@
 
         <nav class="nav" data-nav aria-label="Main">
             <a href="{{ route('salons.index') }}" @class(['is-active' => request()->routeIs('salons.*')])>Find salons</a>
+            <a href="{{ route('careers.index') }}" @class(['is-active' => request()->routeIs('careers.*')])>Careers</a>
 
             @auth
                 @php($unread = auth()->user()->unreadNotificationCount())

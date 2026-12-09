@@ -27,7 +27,12 @@ class EmployeeController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'role' => ['nullable', 'string', 'max:100'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'monthly_salary' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
+        ], [
+            'image.uploaded' => 'The photo was too large for this server (limit ' . ini_get('upload_max_filesize') . '). Try a smaller photo.',
         ]);
+
+        $data['joined_on'] = today();
 
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('employees', 'public');
