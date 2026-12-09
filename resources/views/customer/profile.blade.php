@@ -23,7 +23,7 @@
                 </div>
                 <div style="flex:1;min-width:200px">
                     <label for="profile_picture">Profile photo</label>
-                    <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+                    <input type="file" id="profile_picture" name="profile_picture" accept="image/*" data-compress>
                 </div>
             </div>
 

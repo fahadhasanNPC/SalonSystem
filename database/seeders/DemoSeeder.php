@@ -99,8 +99,39 @@ class DemoSeeder extends Seeder
 
             if ($salon->employees()->doesntExist()) {
                 foreach ($data['team'] as [$name, $role]) {
-                    $salon->employees()->create(compact('name', 'role'));
+                    $salon->employees()->create([
+                        'name' => $name,
+                        'role' => $role,
+                        'monthly_salary' => 600 + random_int(0, 6) * 100,
+                        'joined_on' => today()->subMonths(random_int(2, 18)),
+                    ]);
                 }
+            }
+
+            // Two open roles per salon so the careers page has something to show.
+            if ($salon->jobPostings()->doesntExist()) {
+                $salon->jobPostings()->create([
+                    'title' => 'Senior stylist',
+                    'employment_type' => 'full_time',
+                    'location' => $salon->location,
+                    'salary_min' => 900,
+                    'salary_max' => 1400,
+                    'openings' => 2,
+                    'description' => "Lead appointments from consultation to finish and keep clients coming back.\nYou will work with our friendly team in a bright, modern space.",
+                    'requirements' => "3+ years of salon experience\nStrong colour and cutting skills",
+                    'benefits' => "Paid leave\nTraining budget\nStaff discounts",
+                    'status' => 'open',
+                ]);
+                $salon->jobPostings()->create([
+                    'title' => 'Front desk assistant',
+                    'employment_type' => 'part_time',
+                    'location' => $salon->location,
+                    'salary_min' => 400,
+                    'salary_max' => 550,
+                    'openings' => 1,
+                    'description' => 'Welcome guests, manage the booking calendar and keep the salon running smoothly.',
+                    'status' => 'open',
+                ]);
             }
 
             // Hourly slots for the next 7 days, skipping the weekly day off.

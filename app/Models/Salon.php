@@ -52,6 +52,16 @@ class Salon extends Model
         return $this->hasMany(Appointment::class);
     }
 
+    public function jobPostings(): HasMany
+    {
+        return $this->hasMany(JobPosting::class);
+    }
+
+    public function salaryPayments(): HasMany
+    {
+        return $this->hasMany(SalaryPayment::class);
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
